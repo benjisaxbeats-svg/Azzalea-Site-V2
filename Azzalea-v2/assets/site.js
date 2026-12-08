@@ -111,6 +111,10 @@ function buildAnimations(){
       gsap.from('.embed-soon',{y:50,opacity:0,duration:1,ease:'power3.out',
         scrollTrigger:{trigger:'.profile-grid',start:'top 82%'}});
     }
+    if(document.querySelector('.reveal-v')){
+      gsap.from('.reveal-v',{y:60,opacity:0,duration:1,ease:'power3.out',
+        scrollTrigger:{trigger:'.reveal-v',start:'top 85%'}});
+    }
     if(document.querySelector('.g-empty')){
       gsap.from('.g-empty',{y:40,opacity:0,duration:.9,ease:'power3.out',
         scrollTrigger:{trigger:'.g-empty',start:'top 88%'}});
@@ -326,6 +330,25 @@ if(lb && gGrid){
     if(!raf) raf=requestAnimationFrame(loop);
   });
   m.addEventListener('mouseleave',function(){ mx=0;my=0; if(!raf) raf=requestAnimationFrame(loop); });
+})();
+
+/* ============ FB 3D TILT ============ */
+(function(){
+  if(!finePointer) return;
+  var btns = document.querySelectorAll('.btn-fb');
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      var t = b.querySelector('.fb3d-tilt');
+      if(!t) return;
+      b.addEventListener('mousemove',function(e){
+        var r = b.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        t.style.transform = 'rotateY(' + (x * 42) + 'deg) rotateX(' + (-y * 42) + 'deg)';
+      });
+      b.addEventListener('mouseleave',function(){ t.style.transform = ''; });
+    })(btns[i]);
+  }
 })();
 
 /* ============ CLOCK ============ */
