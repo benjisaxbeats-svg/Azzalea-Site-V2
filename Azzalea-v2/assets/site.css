@@ -130,8 +130,10 @@ nav .nav-ico{
   width:36px;height:36px;border:1px solid var(--line);border-radius:50%;
   transition:.3s var(--ease);
 }
-nav .nav-ico svg{width:15px;height:15px;fill:currentColor;display:block}
+nav .nav-ico svg{width:15px;height:15px;fill:currentColor;display:block;transition:transform .45s var(--ease)}
 nav .nav-ico:hover{transform:translateY(-3px);border-color:currentColor;color:var(--accent)}
+nav .nav-ico:hover svg{animation:navSpin .7s var(--ease)}
+@keyframes navSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 nav .ico-fb:hover{color:#1877F2;border-color:#1877F2;box-shadow:0 10px 26px -12px rgba(24,119,242,.8)}
 nav .ico-sp:hover{color:#1DB954;border-color:#1DB954;box-shadow:0 10px 26px -12px rgba(29,185,84,.8)}
 nav .ico-yt:hover{color:#FF0000;border-color:#FF0000;box-shadow:0 10px 26px -12px rgba(255,0,0,.7)}
@@ -513,19 +515,22 @@ h1.hero-h .w.accent{color:var(--accent)}
 }
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-4px)}
 
-/* ============ FACEBOOK 3D BUTTON ============ */
-.btn-fb{
+/* ============ 3D SPIN BUTTONS (FB / EMAIL / SPOTIFY) ============ */
+.btn-cube,.btn-fb{
+  --cube-lt:#5aa2ff;--cube-a:#1877F2;--cube-b:#0d54bf;--cube-dk:#0a47a3;
   display:inline-flex;align-items:center;gap:13px;
-  background:linear-gradient(165deg,#3b8cf0,#1877F2 55%,#0c56c4);
+  background:linear-gradient(165deg,var(--cube-a),var(--cube-b));
   color:#fff;border-radius:999px;padding:13px 30px 13px 18px;
   font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;
-  box-shadow:0 16px 44px -16px rgba(24,119,242,.85),inset 0 1px 0 rgba(255,255,255,.4);
+  box-shadow:0 8px 22px -14px rgba(0,0,0,.45);
   transition:transform .35s var(--ease),box-shadow .35s var(--ease);
 }
-.btn-fb:hover{
+.btn-cube:hover,.btn-fb:hover{
   transform:translateY(-4px);
-  box-shadow:0 24px 60px -16px rgba(24,119,242,1),inset 0 1px 0 rgba(255,255,255,.45);
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.55);
 }
+.btn-em{--cube-lt:#ffe9da;--cube-a:#FF8FAD;--cube-b:#FFC49C;--cube-dk:#F08092}
+.btn-spn{--cube-lt:#5fe08d;--cube-a:#1DB954;--cube-b:#148f43;--cube-dk:#178248}
 .fb3d{width:30px;height:30px;flex:none;display:block;perspective:170px}
 .fb3d-tilt{
   display:block;width:100%;height:100%;
@@ -535,20 +540,22 @@ h1.hero-h .w.accent{color:var(--accent)}
   position:relative;display:block;width:100%;height:100%;
   transform-style:preserve-3d;animation:fbSpin 8s linear infinite;
 }
-.btn-fb:hover .fb3d-cube{animation-duration:1.3s}
+.btn-cube:hover .fb3d-cube,.btn-fb:hover .fb3d-cube{animation-duration:1.3s}
 .fb-face{
   position:absolute;inset:0;display:grid;place-items:center;
-  border-radius:7px;border:1px solid rgba(255,255,255,.32);
-  background:linear-gradient(150deg,#5aa2ff,#1877F2);
+  border-radius:7px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(150deg,var(--cube-a),var(--cube-b));
   backface-visibility:hidden;
 }
 .fb-face svg{width:11px;height:17px;fill:#fff}
+.fb-face svg.mail{width:16px;height:13px}
+.fb-face svg.sp-logo{width:15px;height:15px}
 .fb-front {transform:translateZ(15px)}
 .fb-back  {transform:rotateY(180deg) translateZ(15px)}
-.fb-right {transform:rotateY(90deg) translateZ(15px);background:linear-gradient(150deg,#1877F2,#0d54bf)}
-.fb-left  {transform:rotateY(-90deg) translateZ(15px);background:linear-gradient(150deg,#0d54bf,#1877F2)}
-.fb-top   {transform:rotateX(90deg) translateZ(15px);background:linear-gradient(150deg,#8cc0ff,#3b8cf0)}
-.fb-bottom{transform:rotateX(-90deg) translateZ(15px);background:linear-gradient(150deg,#0a47a3,#1560c9)}
+.fb-right {transform:rotateY(90deg) translateZ(15px);background:linear-gradient(150deg,var(--cube-b),var(--cube-dk))}
+.fb-left  {transform:rotateY(-90deg) translateZ(15px);background:linear-gradient(150deg,var(--cube-dk),var(--cube-b))}
+.fb-top   {transform:rotateX(90deg) translateZ(15px);background:linear-gradient(150deg,var(--cube-lt),var(--cube-a))}
+.fb-bottom{transform:rotateX(-90deg) translateZ(15px);background:linear-gradient(150deg,var(--cube-dk),var(--cube-b))}
 @keyframes fbSpin{
   from{transform:rotateX(-18deg) rotateY(0deg)}
   to  {transform:rotateX(-18deg) rotateY(360deg)}

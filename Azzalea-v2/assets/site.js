@@ -335,7 +335,7 @@ if(lb && gGrid){
 /* ============ FB 3D TILT ============ */
 (function(){
   if(!finePointer) return;
-  var btns = document.querySelectorAll('.btn-fb');
+  var btns = document.querySelectorAll('.btn-cube,.btn-fb');
   for(var i=0;i<btns.length;i++){
     (function(b){
       var t = b.querySelector('.fb3d-tilt');
