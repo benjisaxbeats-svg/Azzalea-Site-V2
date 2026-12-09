@@ -62,7 +62,8 @@ h1 .w{display:inline-block}
 .b2[aria-disabled="true"]{opacity:.4;pointer-events:none}
 
 /* --- ticker --- */
-.ticker{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:11;
+/* bottom:128px keeps the ticker clear of the "Powered by Netlify" badge (fixed bottom-right, 202x64) */
+.ticker{position:fixed;left:0;right:0;bottom:calc(128px + env(safe-area-inset-bottom));z-index:11;
   overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ticker .row{display:flex;gap:44px;width:max-content;animation:slide 26s linear infinite;
@@ -72,7 +73,8 @@ h1 .w{display:inline-block}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* --- footer --- */
-footer{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;justify-content:space-between;
+/* bottom:70px keeps footer links clear of the "Powered by Netlify" badge (fixed bottom-right, 202x64) */
+footer{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));z-index:12;display:flex;justify-content:space-between;
   align-items:center;gap:20px;padding:0 22px calc(16px + env(safe-area-inset-bottom));
   font:600 10px "Syne";letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 footer .fl{display:flex;gap:22px;align-items:center}

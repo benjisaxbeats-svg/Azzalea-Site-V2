@@ -576,7 +576,7 @@ h1.hero-h .w.accent{color:var(--accent)}
 
 /* ============ FOOTER ============ */
 footer{
-  border-top:1px solid var(--line);padding:38px clamp(20px,6vw,90px);
+  border-top:1px solid var(--line);padding:38px clamp(20px,6vw,90px) 114px; /* extra bottom padding keeps footer links clear of the "Powered by Netlify" badge (fixed bottom-right, 202x64) */
   display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;
   font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
   background:var(--bg);

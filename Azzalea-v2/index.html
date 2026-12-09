@@ -57,18 +57,19 @@ nav .sp{flex:1}
 .disc .ph.soon{font-size:calc(var(--disc)*.09);color:var(--mut)}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* player */
-.player{position:fixed;z-index:20;left:22px;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:22px;font:600 11px "Syne";letter-spacing:.16em;text-transform:uppercase}
+/* bottom:76px keeps the player clear of the "Powered by Netlify" badge (fixed bottom-right, 202x64) */
+.player{position:fixed;z-index:20;left:22px;right:22px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:22px;font:600 11px "Syne";letter-spacing:.16em;text-transform:uppercase}
 .player button:hover{color:var(--ac)}
 .bar{flex:1;height:2px;background:rgba(255,255,255,.18);position:relative;cursor:pointer}
 .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ac)}
 .time{color:var(--mut);font-variant-numeric:tabular-nums;min-width:96px}
 .trk{color:var(--mut)}
-#tap{position:fixed;z-index:30;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:11px 22px;border:1px solid var(--fg);border-radius:99px;font:700 11px "Syne";letter-spacing:.2em;background:rgba(11,11,12,.5);backdrop-filter:blur(6px);animation:pulse 2s ease-in-out infinite}
+#tap{position:fixed;z-index:30;left:50%;bottom:calc(122px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:11px 22px;border:1px solid var(--fg);border-radius:99px;font:700 11px "Syne";letter-spacing:.2em;background:rgba(11,11,12,.5);backdrop-filter:blur(6px);animation:pulse 2s ease-in-out infinite}
 #tap.hide{display:none}
 @keyframes pulse{50%{border-color:var(--ac);color:var(--ac)}}
-.hint{position:fixed;z-index:10;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);pointer-events:none}
+.hint{position:fixed;z-index:10;left:0;right:0;bottom:calc(108px + env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);pointer-events:none}
 /* detail */
-#panel{position:fixed;inset:0;z-index:40;background:rgba(11,11,12,.94);backdrop-filter:blur(14px);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:90px 6vw 40px;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);overflow:auto}
+#panel{position:fixed;inset:0;z-index:40;background:rgba(11,11,12,.94);backdrop-filter:blur(14px);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:90px 6vw 114px;transform:translateY(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);overflow:auto}
 #panel.open{transform:none}
 #panel .x{position:fixed;top:calc(18px + env(safe-area-inset-top));right:22px;font:600 12px "Syne";letter-spacing:.14em;text-transform:uppercase}
 #panel .x:hover{color:var(--ac)}
@@ -92,7 +93,7 @@ nav .sp{flex:1}
 #intro{position:fixed;inset:0;z-index:100;background:#000;transition:opacity .9s ease}
 #intro.out{opacity:0;pointer-events:none}
 #intro video{width:100%;height:100%;object-fit:cover}
-#skipBtn{position:absolute;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));padding:10px 20px;border:1px solid rgba(242,239,232,.6);border-radius:99px;font:700 11px "Syne";letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+#skipBtn{position:absolute;left:22px;bottom:calc(22px + env(safe-area-inset-bottom));padding:10px 20px;border:1px solid rgba(242,239,232,.6);border-radius:99px;font:700 11px "Syne";letter-spacing:.2em;text-transform:uppercase;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 #skipBtn:hover{border-color:var(--ac);color:var(--ac)}
 #tap,#snd,.trk{display:none}
 .time{visibility:hidden}
