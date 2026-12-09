@@ -1,7 +1,0 @@
-{
-  "name": "azzalea-site",
-  "private": true,
-  "dependencies": {
-    "@netlify/blobs": "^11.1.12"
-  }
-}

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="250 22 140 184" width="1120" height="1472" style="color:#f5f5f5"><title>DEZZ — Monogram</title>
-    <circle cx="320" cy="94" r="62" fill="none" stroke="currentColor" stroke-width="3"/>
-    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M286 126V62h16c30 0 40 12 40 32s-10 32-40 32h-16Z"/>
-      <path d="M322 64h42l-48 60h48"/>
-    </g>
-    <text x="320" y="198" text-anchor="middle" fill="currentColor" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="12">DEZZ</text></svg>
