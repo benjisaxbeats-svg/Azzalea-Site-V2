@@ -2,113 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOOWY — Azzalea</title>
-<meta name="description" content="Toowy — producer of the Azzalea sound collective, Curaçao.">
-<meta property="og:title" content="TOOWY — Azzalea">
-<meta property="og:description" content="Producer. Azzalea sound collective, Curaçao.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23131313'/><text x='50' y='68' font-size='56' font-family='Arial Black,Arial' font-weight='900' fill='%23E62E6E' text-anchor='middle'>A</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOOWY — Coming Soon — Azzalea</title>
+<meta name="description" content="Toowy — producer of the Azzalea sound collective, Curaçao. Profile opening soon.">
+<meta property="og:title" content="TOOWY — Coming Soon — Azzalea">
+<meta property="og:description" content="Producer. Azzalea sound collective, Curaçao. Profile opening soon.">
+<link rel="icon" href="assets/img/dezz-favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--bg:#0b0b0c;--fg:#f2efe8;--mut:rgba(242,239,232,.55);--ac:#E62E6E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--fg);overflow:hidden;
+  font:400 15px/1.6 "Space Grotesk",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+a,button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+
+/* --- intro video backdrop --- */
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(1.1) contrast(1.05)}
+.shade{position:fixed;inset:0;background:
+  radial-gradient(ellipse at 50% 45%,transparent 8%,rgba(11,11,12,.72) 62%,var(--bg) 96%),
+  linear-gradient(to bottom,rgba(11,11,12,.7),transparent 30%,transparent 62%,rgba(11,11,12,.92));
+  pointer-events:none}
+
+/* --- nav --- */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:26px;
+  padding:calc(18px + env(safe-area-inset-top)) 22px 0;
+  font:600 12px "Syne";letter-spacing:.14em;text-transform:uppercase}
+nav .brand{letter-spacing:.28em;font-weight:800}
+nav .sp{flex:1}
+nav a:hover{color:var(--ac)}
+nav a.gh{color:var(--mut)}
+
+/* --- stage --- */
+main{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:96px 22px 76px}
+.role{display:flex;align-items:center;gap:10px;font:600 11px "Syne";letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ac);margin-bottom:22px}
+.role::before{content:"";width:34px;height:1px;background:var(--ac);opacity:.6}
+h1{font:800 clamp(64px,17vw,220px)/.84 "Syne";letter-spacing:-.045em;text-transform:uppercase}
+h1 .w{display:inline-block}
+.soon{margin-top:26px;font:700 12px "Syne";letter-spacing:.34em;text-transform:uppercase;
+  color:var(--fg);border:1px solid rgba(242,239,232,.3);border-radius:99px;padding:11px 24px;
+  display:inline-flex;align-items:center;gap:10px}
+.soon .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.15}}
+.lede{margin-top:26px;max-width:44ch;color:rgba(242,239,232,.78);font-size:clamp(15px,1.6vw,18px)}
+.lede b{color:var(--fg);font-weight:600}
+.acts{margin-top:38px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.b1,.b2{padding:14px 26px;border-radius:99px;font:700 11px "Syne";letter-spacing:.16em;
+  text-transform:uppercase;border:1px solid var(--fg);transition:.3s var(--ease, cubic-bezier(.2,.8,.2,1))}
+.b1{background:var(--fg);color:var(--bg)}
+.b1:hover{background:var(--ac);border-color:var(--ac);color:#fff;transform:translateY(-3px)}
+.b2:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-3px)}
+.b2[aria-disabled="true"]{opacity:.4;pointer-events:none}
+
+/* --- ticker --- */
+.ticker{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:11;
+  overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker .row{display:flex;gap:44px;width:max-content;animation:slide 26s linear infinite;
+  font:800 clamp(28px,5vw,58px)/1 "Syne";letter-spacing:-.02em;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1px rgba(242,239,232,.32)}
+.ticker .row span.fill{-webkit-text-stroke:0;color:var(--ac)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* --- footer --- */
+footer{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;justify-content:space-between;
+  align-items:center;gap:20px;padding:0 22px calc(16px + env(safe-area-inset-bottom));
+  font:600 10px "Syne";letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+footer .fl{display:flex;gap:22px;align-items:center}
+footer a:hover{color:var(--ac)}
+.barcode{width:52px;height:16px;opacity:.5;
+  background:repeating-linear-gradient(90deg,var(--fg) 0 1px,transparent 1px 3px,var(--fg) 3px 5px,transparent 5px 9px)}
+
+@media(max-width:700px){
+  nav{gap:16px;font-size:11px}
+  nav .gh{display:none}
+  .acts{flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+  .b1,.b2{text-align:center}
+  footer .fl a:nth-child(2){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker .row,.soon .dot{animation:none}
+}
+</style>
 </head>
 <body>
 
-<nav id="nav">
+<video id="bg" src="assets/azzalea-intro.mp4" muted playsinline autoplay loop preload="auto"></video>
+<div class="shade"></div>
+
+<nav>
   <a class="brand" href="index.html">AZZALEA</a>
-  <ul>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="dezz.html">Dezz →</a></li>
-    <li><a href="index.html">Library</a></li>
-  </ul>
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">Menu</button>
+  <span class="sp"></span>
+  <a class="gh" href="index.html">← Library</a>
+  <a href="dezz.html">Dezz ↗</a>
 </nav>
 
-<div id="mm" aria-hidden="true">
-  <button class="mm-close" id="mmClose" type="button">Close</button>
-  <a href="#gallery">Gallery</a>
-  <a href="#contact">Contact</a>
-  <a href="dezz.html">Dezz →</a>
-  <a class="mm-back" href="index.html">← Back to library</a>
-</div>
-
 <main>
-  <header class="profile-hero">
-    <div class="role"><span></span> Producer</div>
-    <h1 id="heroH"><span class="hl"><span class="w">Toowy</span></span></h1>
-    <p class="aka">Azzalea · Curaçao</p>
-    <div class="hero-bottom">
-      <span class="magnet off" id="magnet">
-        <span class="dot"></span> Spotify — coming soon
-      </span>
-      <p>Beats, arrangement and mix — <b>Toowy</b> builds the frames the voices live in.</p>
-      <span class="est">Est. 2024</span>
-    </div>
-  </header>
-
-  <section id="listen">
-    <div class="sec-label"><b>Ch.01</b> <span class="rule"></span> Listen</div>
-    <h2 class="big reveal-h">The sound <em>of Toowy</em></h2>
-    <div class="profile-grid">
-      <div class="bio">
-        <p><b>Toowy</b> is the producer half of Azzalea — drums with weight, space with intent, island tempo underneath it all.</p>
-        <p>Profile in progress. Full bio, links and first credits land here soon.</p>
-      </div>
-      <div class="profile-side">
-        <div class="embed-soon">
-          <span class="tag">Spotify</span>
-          <p>Artist profile is on the way.<br>Check back shortly.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="mrow">
-      <span>Toowy</span><span class="fill">Azzalea</span><span>Curaçao</span><span>Producer</span><span class="fill">Boards</span><span>Sound</span>
-      <span>Toowy</span><span class="fill">Azzalea</span><span>Curaçao</span><span>Producer</span><span class="fill">Boards</span><span>Sound</span>
-    </div>
+  <div class="role">Producer · Azzalea</div>
+  <h1><span class="w">Toowy</span></h1>
+  <div class="soon"><span class="dot"></span> Coming soon</div>
+  <p class="lede">The producer half of <b>Azzalea</b> — drums with weight, space with intent, island tempo underneath it all. <b>Full bio, links and first credits land here soon.</b></p>
+  <div class="acts">
+    <a class="b1" href="index.html">← Back to library</a>
+    <a class="b2" href="dezz.html">See Dezz →</a>
+    <a class="b2" href="https://www.facebook.com/profile.php?id=61597371240249" target="_blank" rel="noopener">Facebook ↗</a>
+    <span class="b2" aria-disabled="true">Spotify — soon</span>
   </div>
-
-  <section class="dark" id="gallery">
-    <div class="sec-label"><b>Ch.02</b> <span class="rule"></span> Gallery</div>
-    <h2 class="big reveal-h">From the <em>studio</em></h2>
-    <div class="g-empty">
-      <span class="tag">Gallery</span>
-      <p>No photos yet — studio shots and sessions will appear here as the profile fills out.</p>
-    </div>
-  </section>
-
-  <div class="marquee on-dark" aria-hidden="true">
-    <div class="mrow">
-      <span class="fill">Toowy</span><span>Studio</span><span>Sessions</span><span class="fill">Azzalea</span><span>Boards</span><span>Sound</span>
-      <span class="fill">Toowy</span><span>Studio</span><span>Sessions</span><span class="fill">Azzalea</span><span>Boards</span><span>Sound</span>
-    </div>
-  </div>
-
-  <section class="dark" id="contact">
-    <div class="sec-label"><b>Ch.03</b> <span class="rule"></span> Contact</div>
-    <h2 class="big reveal-h">Find <em>Toowy</em></h2>
-    <p class="lede">Links are being wired up — for now, head back to the library or reach the collective there.</p>
-    <div class="actions">
-      <a class="btn-solid" href="dezz.html">Next: Dezz →</a>
-      <a class="btn-fb" href="https://www.facebook.com/profile.php?id=61597371240249" target="_blank" rel="noopener">
-        <span class="fb3d" aria-hidden="true"><span class="fb3d-tilt"><span class="fb3d-cube">
-          <span class="fb-face fb-front"><svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></span>
-          <span class="fb-face fb-back"><svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></span>
-          <span class="fb-face fb-right"></span>
-          <span class="fb-face fb-left"></span>
-          <span class="fb-face fb-top"></span>
-          <span class="fb-face fb-bottom"></span>
-        </span></span></span>
-        Facebook ↗
-      </a>
-      <a class="btn-ghost" href="index.html">← Back to library</a>
-    </div>
-  </section>
 </main>
+
+<div class="ticker" aria-hidden="true">
+  <div class="row">
+    <span>Toowy</span><span class="fill">Azzalea</span><span>Curaçao</span><span>Producer</span><span class="fill">Boards</span><span>Sound</span>
+    <span>Toowy</span><span class="fill">Azzalea</span><span>Curaçao</span><span>Producer</span><span class="fill">Boards</span><span>Sound</span>
+  </div>
+</div>
 
 <footer>
   <span>© 2026 Azzalea · Toowy</span>
@@ -120,10 +134,15 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js"></script>
+<script>
+// keep the backdrop alive; fail quietly if the file can't play
+(function(){
+  var v=document.getElementById('bg');
+  if(!v)return;
+  v.play().catch(function(){ v.style.display='none'; document.body.style.background=
+    'radial-gradient(ellipse at 50% 40%,#2a1220 0%,#0b0b0c 70%)'; });
+})();
+</script>
+<script src="assets/track.js"></script>
 </body>
 </html>

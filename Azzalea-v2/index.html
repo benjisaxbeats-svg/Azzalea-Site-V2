@@ -146,6 +146,7 @@ nav .sp{flex:1}
 </aside>
 
 <audio id="aud" preload="none"></audio>
+<script src="assets/track.js"></script>
 <script>
 const SPOTIFY='https://open.spotify.com/artist/0LYSViMkI78r31ER85Vxxh';
 const items=[
@@ -154,8 +155,8 @@ const items=[
   'His catalog is stacked with songs the whole island knows by heart — “Mi ku mi mes ta miho,” “Ma kansa di bisabu,” “Bai dilanti,” and many more — alongside collaborations like “Curadise” with Kalibwoy, Kempi, and Jhorrmountain, and “Superman” with Henkie T.',
   'With close to a million views on a single video in just four months, Dezz continues to carry Curaçao’s sound to a wider audience. In 2025 his YouTube channel was hacked and unfortunately couldn’t be recovered, but he’s excited for the new journey ahead — and the best is yet to come.'],
   ext:SPOTIFY,mail:'AzzaleaDezz@proton.me'},
- {name:'Toowy',role:'Producer',year:'2024',by:['Azzalea'],tags:['Drums with weight','Space with intent','Island tempo'],ph:'Toowy',page:'toowy.html',
-  bio:['Toowy is the producer half of Azzalea — beats, arrangement and mix. He builds the frames the voices live in.','Profile in progress. Full bio, links and first credits land soon.']},
+ {name:'Toowy',role:'Producer',year:'2024',by:['Azzalea'],tags:['Drums with weight','Space with intent','Island tempo'],ph:'Toowy',closed:1,
+  bio:['Toowy is the producer half of Azzalea — beats, arrangement and mix. He builds the frames the voices live in.']},
  {name:'Artist 02',role:'Artist',year:'Soon',by:['Azzalea'],tags:['To be announced'],ph:'Soon',soon:1},
  {name:'Artist 03',role:'Artist',year:'Soon',by:['Azzalea'],tags:['To be announced'],ph:'Soon',soon:1}
 ];
@@ -180,7 +181,7 @@ function setActive(i){
   setTimeout(()=>{
     const it=items[i],w=it.name.split(' ');
     $('mName').innerHTML=w.length>1?w[0]+' <em>'+w.slice(1).join(' ')+'</em>':it.name;
-    $('mCols').innerHTML='<div><dt>'+(it.soon?'Status':'Role')+'</dt><dd>'+(it.soon?'Coming soon':it.role)+'</dd><dt>Year</dt><dd>'+it.year+'</dd></div><div><dt>Collective</dt><dd>'+it.by.join('<br>')+'</dd><dt>Base</dt><dd>Curaçao</dd></div><div><dt>Sound</dt><dd>'+it.tags.join('<br>')+'</dd></div>';
+    $('mCols').innerHTML='<div><dt>'+(it.soon||it.closed?'Status':'Role')+'</dt><dd>'+(it.soon||it.closed?'Closed for now':it.role)+'</dd><dt>Year</dt><dd>'+it.year+'</dd></div><div><dt>Collective</dt><dd>'+it.by.join('<br>')+'</dd><dt>Base</dt><dd>Curaçao</dd></div><div><dt>Sound</dt><dd>'+it.tags.join('<br>')+'</dd></div>';
     m.classList.remove('swap');
   },200);
   discs.forEach((d,j)=>d.classList.toggle('on',j===i));
@@ -217,9 +218,10 @@ addEventListener('keydown',e=>{
 });
 // detail panel
 function open(i){
-  const it=items[i];$('pRole').textContent=it.soon?'Coming soon':it.role;$('pName').textContent=it.name;
+  const it=items[i];$('pRole').textContent=it.soon?'Coming soon':(it.closed?'Closed for now':it.role);$('pName').textContent=it.name;
   let h='';
   if(it.soon){h='<div class="soon-note">Next voice joins the collective soon.</div>'}
+  else if(it.closed){h='<div class="soon-note">Toowy’s profile is closed for now.<br>He’s still on the roster — it opens when the first credits land.</div>'}
   else{
     h=it.bio.map(t=>'<p>'+esc(t)+'</p>').join('');
     h+='<div class="acts"><a class="b1" href="'+it.page+'">Full profile →</a>'+(it.ext?'<a class="b2" href="'+it.ext+'" target="_blank" rel="noopener">Spotify ↗</a>':'')+(it.mail?'<a class="b2" href="mailto:'+it.mail+'">Email</a>':'')+'</div>';
