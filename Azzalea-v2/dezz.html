@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/apply.css">
 </head>
 <body>
 
@@ -61,7 +62,7 @@
         <span class="dot"></span> Listen on Spotify
       </a>
       <p>One of the first voices of <b>Azzalea</b> — raw, melodic, unmistakably island.</p>
-      <span class="est">Est. 2024</span>
+      <span class="est">Est. 2007</span>
     </div>
   </header>
 
@@ -204,5 +205,23 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/track.js"></script>
+<!-- Netlify Forms: static markup so the build detects the form; the UI lives in assets/apply.js -->
+<form name="azz-apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="subject" data-remove-prefix value="Azzalea apply — %{formName}">
+  <input name="bot-field" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
+  <input type="hidden" name="path">
+  <input type="hidden" name="name">
+  <input type="hidden" name="email">
+  <input type="hidden" name="phone">
+  <input type="hidden" name="alias">
+  <input type="hidden" name="role">
+  <input type="hidden" name="released">
+  <input type="hidden" name="instagram">
+  <input type="hidden" name="heard">
+  <input type="hidden" name="consent">
+  <input type="hidden" name="favorite_track">
+  <input type="hidden" name="updates">
+</form>
+<script src="assets/apply.js"></script>
 </body>
 </html>

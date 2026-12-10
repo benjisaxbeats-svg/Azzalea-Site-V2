@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { getStore } = require('@netlify/blobs');
+const { getStore, connectLambda } = require('@netlify/blobs');
 
 // Privacy-friendly counters: page views + outbound clicks.
 // No cookies, no IP storage, no third parties — just daily tallies.
@@ -34,6 +34,10 @@ async function bump(s, key, n) {
 }
 
 exports.handler = async (event) => {
+  // Lambda-compat mode delivers the Blobs context on the event, not the env.
+  // No-op when the payload is absent (keeps env-configured setups working).
+  try { if (event && event.blobs) connectLambda(event); } catch (e) {}
+
   const q = event.queryStringParameters || {};
 
   // ---------- read ----------
@@ -53,7 +57,21 @@ exports.handler = async (event) => {
         if (k === 'day') return;
         totals[k] = (totals[k] || 0) + d[k];
       }));
-      return { statusCode: 200, headers: { ...H, 'Content-Type': 'text/html' }, body: page(days, totals) };
+      let dbg = '';
+      if (q.debug) {
+        const bits = [];
+        bits.push('lambda payload (event.blobs): ' + (event.blobs ? 'yes' : 'no'));
+        try {
+          if (event.blobs) bits.push('payload fields: ' + Object.keys(JSON.parse(Buffer.from(event.blobs, 'base64').toString())).join(', '));
+        } catch (e) { bits.push('payload parse: ' + e.message); }
+        bits.push('env NETLIFY_BLOBS_CONTEXT: ' + (process.env.NETLIFY_BLOBS_CONTEXT ? 'yes' : 'no'));
+        bits.push('global netlifyBlobsContext: ' + (globalThis.netlifyBlobsContext ? 'yes' : 'no'));
+        bits.push('env SITE_ID: ' + (process.env.SITE_ID ? 'yes' : 'no'));
+        try { await s.get('__probe__'); bits.push('read probe: OK'); }
+        catch (e) { bits.push('read probe FAILED: ' + e.message); }
+        dbg = '<pre style="margin-top:30px;background:#161618;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;font-size:12px;color:rgba(242,239,232,.7);white-space:pre-wrap">' + bits.join('\n') + '</pre>';
+      }
+      return { statusCode: 200, headers: { ...H, 'Content-Type': 'text/html' }, body: page(days, totals, dbg) };
     } catch (e) {
       return out({ error: String(e && e.message) }, 500);
     }
@@ -78,7 +96,7 @@ exports.handler = async (event) => {
   }
 };
 
-function page(days, totals) {
+function page(days, totals, dbg) {
   const rows = days.map(d => {
     const cells = Object.keys(d).filter(k => k !== 'day').sort().map(k =>
       '<td>' + d[k] + '</td>').join('');
@@ -103,5 +121,5 @@ function page(days, totals) {
     '<div class="tot">' + (tot || '<div><b>0</b><span>nothing yet</span></div>') + '</div>' +
     '<table><thead><tr><th>Day</th>' +
     Object.keys(totals).sort().map(k => '<th>' + k.replace(':', ' · ') + '</th>').join('') +
-    '</tr></thead><tbody>' + (rows || '<tr><td colspan="9">No hits yet.</td></tr>') + '</tbody></table>';
+    '</tr></thead><tbody>' + (rows || '<tr><td colspan="9">No hits yet.</td></tr>') + '</tbody></table>' + (dbg || '');
 }

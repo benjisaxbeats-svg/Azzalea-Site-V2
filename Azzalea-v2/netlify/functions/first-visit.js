@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { getStore } = require('@netlify/blobs');
+const { getStore, connectLambda } = require('@netlify/blobs');
 
 const TRACKS = 3;
 
@@ -8,6 +8,7 @@ function pick() {
 }
 
 exports.handler = async (event) => {
+  try { if (event && event.blobs) connectLambda(event); } catch (e) {}
   const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 
 

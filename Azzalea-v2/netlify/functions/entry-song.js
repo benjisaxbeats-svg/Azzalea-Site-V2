@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { getStore } = require('@netlify/blobs');
+const { getStore, connectLambda } = require('@netlify/blobs');
 
 // Secret file names: only handed out to a first-time visitor, once.
 const FILES = ['s-b92195984f6157de1f3d.mp3', 's-c5a65a6ddd5b97c12871.mp3', 's-df5fc2d40935f12966a0.mp3'];
@@ -8,6 +8,7 @@ const H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const out = (o) => ({ statusCode: 200, headers: H, body: JSON.stringify(o) });
 
 exports.handler = async (event) => {
+  try { if (event && event.blobs) connectLambda(event); } catch (e) {}
   const ip =
     event.headers['x-nf-client-connection-ip'] ||
     (event.headers['x-forwarded-for'] || '').split(',')[0].trim() || '';
